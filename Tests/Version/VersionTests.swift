@@ -32,6 +32,17 @@ struct VersionTests {
         #expect(v1_2 < v2_0)
     }
 
+    @Test("Comparison: Missing and zero minor versions sort equally against a later patch")
+    func testEquivalentMinorVersionsHaveSameOrdering() {
+        let missingMinor = CanonicalVersion(major: 1)
+        let zeroMinor = CanonicalVersion(major: 1, minor: 0)
+        let laterPatch = CanonicalVersion(major: 1, minor: 0, patch: 1)
+
+        #expect(missingMinor == zeroMinor)
+        #expect(zeroMinor < laterPatch)
+        #expect(missingMinor < laterPatch)
+    }
+
     @Test("Comparison: Validation of missing or optional structural fields handled via native primitives")
     func testNilComponentsComparison() {
         let stage1 = CanonicalVersionStage(identifier: .release, version: nil, build: 5)
@@ -52,6 +63,39 @@ struct VersionTests {
 
         // Stage numerical iteration lifecycle sequence verification (beta1 < beta2)
         #expect(betaStandalone < beta2)
+    }
+
+    @Test("Comparison: Equivalent patch values allow stage comparison")
+    func testEquivalentPatchValuesAllowStageComparison() {
+        let beta = CanonicalVersionStage(identifier: .beta)
+        let prerelease = CanonicalVersion(major: 1, stage: beta)
+        let release = CanonicalVersion(major: 1, patch: 0)
+
+        #expect(prerelease < release)
+    }
+
+    @Test("Comparison: Missing stage equals an empty stage")
+    func testMissingStageEqualsEmptyStage() {
+        #expect(CanonicalVersion(major: 1) == CanonicalVersion(major: 1, stage: .empty))
+    }
+
+    @Test("Comparison: Equivalent stage iterations allow build comparison")
+    func testEquivalentStageIterationsAllowBuildComparison() {
+        let firstBuild = CanonicalVersionStage(identifier: .beta, build: 1)
+        let secondBuild = CanonicalVersionStage(identifier: .beta, version: 0, build: 2)
+
+        #expect(firstBuild < secondBuild)
+    }
+
+    @Test("Comparison: Implicit and explicit release defaults have the same ordering")
+    func testReleaseStageDefaults() {
+        let explicitRelease = CanonicalVersionStage(identifier: .release, version: 0, build: 0)
+        let laterBuild = CanonicalVersionStage(identifier: .release, version: 0, build: 1)
+
+        #expect(CanonicalVersionStage.empty == explicitRelease)
+        #expect(CanonicalVersionStage.empty < laterBuild)
+        #expect(explicitRelease < laterBuild)
+        #expect(CanonicalVersion(major: 1) == CanonicalVersion(major: 1, stage: explicitRelease))
     }
 
     @Test("Comparison: Timeline weights and software lifecycle iteration validation")

@@ -73,11 +73,17 @@ public struct CanonicalVersionStage: VersionStage {
         identifier~!.isEmpty && version~!.isEmpty && build~!.isEmpty
     }
 
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.identifier~! == rhs.identifier~! &&
+        lhs.version~! == rhs.version~! &&
+        lhs.build~! == rhs.build~!
+    }
+
     /// Evaluates sequential priority precedence metrics across two stage instances.
     public static func < (lhs: Self, rhs: Self) -> Bool {
-        if lhs.identifier != rhs.identifier { return lhs.identifier~! < rhs.identifier~!   }
-        if lhs.version != rhs.version { return lhs.version~! < rhs.version~! }
-        if lhs.build != rhs.build { return lhs.build~! < rhs.build~! }
+        if lhs.identifier~! != rhs.identifier~! { return lhs.identifier~! < rhs.identifier~!   }
+        if lhs.version~! != rhs.version~! { return lhs.version~! < rhs.version~! }
+        if lhs.build~! != rhs.build~! { return lhs.build~! < rhs.build~! }
         return false
     }
 }

@@ -126,7 +126,7 @@ extension Version: Equatable {
         lhs.major   == rhs.major   &&
         lhs.minor~! == rhs.minor~! &&
         lhs.patch~! == rhs.patch~! &&
-        lhs.stage   == rhs.stage
+        lhs.stage~! == rhs.stage~!
     }
 }
 
@@ -136,9 +136,9 @@ extension Version: Comparable {
     /// Evaluates linear historical advancement steps to prioritize sorting sequences across two versions.
     public static func < (lhs: Self, rhs: Self) -> Bool {
         if lhs.major != rhs.major { return lhs.major   < rhs.major   }
-        if lhs.minor != rhs.minor { return lhs.minor~! < rhs.minor~! }
-        if lhs.patch != rhs.patch { return lhs.patch~! < rhs.patch~! }
-        if lhs.stage != rhs.stage { return lhs.stage~! < rhs.stage~! }
+        if lhs.minor~! != rhs.minor~! { return lhs.minor~! < rhs.minor~! }
+        if lhs.patch~! != rhs.patch~! { return lhs.patch~! < rhs.patch~! }
+        if lhs.stage~! != rhs.stage~! { return lhs.stage~! < rhs.stage~! }
         return false
     }
 }
