@@ -12,7 +12,7 @@ public extension Dictionary {
     /// Goes from `[Key: Value?]` to `[Key: Value]`.
     @inlinable
     func resolveRepresentation<V>() -> [Key: V] where Value == Optional<V> {
-        compactMapValues()
+        unwrapValues()
     }
 
     /// Maps optional `RawRepresentable` values into their non-optional raw equivalents, removing any `nil` entries.
@@ -21,7 +21,7 @@ public extension Dictionary {
     @inlinable
     func resolveRepresentation<V, W>() -> [Key: V]
     where Value == Optional<W>, W: RawRepresentable, V == W.RawValue {
-        compactMapValues { $0?.rawValue }
+        compactMapValuesToRawValues()
     }
 
     /// Maps optional raw values into their non-optional reconstructed `RawRepresentable` equivalents, removing any `nil` or initialization failures.
@@ -30,10 +30,7 @@ public extension Dictionary {
     @inlinable
     func resolveRepresentation<V, W>() -> [Key: V]
     where Value == Optional<W>, V: RawRepresentable, V.RawValue == W {
-        compactMapValues { value in
-            guard let value else { return nil }
-            return V(rawValue: value)
-        }
+        compactMapValuesFromRawValues(as: V.self)
     }
 
     /// Reconstructs raw keys into a targeted `RawRepresentable` type while filtering out any pairs with optional `nil` values.
@@ -42,7 +39,7 @@ public extension Dictionary {
     @inlinable
     func resolveRepresentation<K, V>() -> [K: V]
     where K: RawRepresentable, K.RawValue == Key, Value == Optional<V> {
-        compactMapKeysAndValues { K(rawValue: $0) }
+        compactMapKeysFromRawValuesAndUnwrapValues(as: K.self)
     }
 
     /// Transforms raw keys into a targeted `RawRepresentable` type, and converts optional `RawRepresentable` values into their raw values, eliminating any `nil` occurrences.
@@ -51,13 +48,7 @@ public extension Dictionary {
     @inlinable
     func resolveRepresentation<K, V, W>() -> [K: V]
     where K: RawRepresentable, K.RawValue == Key, Value == Optional<W>, W: RawRepresentable, V == W.RawValue {
-        compactMapToDictionary { key, value in
-            guard
-                let key = K(rawValue: key),
-                let value
-            else { return nil }
-            return (key, value.rawValue)
-        }
+        compactMapKeysFromRawValuesAndValuesToRawValues(as: K.self)
     }
 
     /// Transforms raw keys into a targeted `RawRepresentable` type, and reconstructs optional raw values into another targeted `RawRepresentable` type, filtering out any `nil` steps along the way.
@@ -66,13 +57,6 @@ public extension Dictionary {
     @inlinable
     func resolveRepresentation<K, V, W>() -> [K: V]
     where K: RawRepresentable, K.RawValue == Key, Value == Optional<W>, V: RawRepresentable, V.RawValue == W {
-        compactMapToDictionary { key, value in
-            guard
-                let key = K(rawValue: key),
-                let value,
-                let value = V(rawValue: value)
-            else { return nil }
-            return (key, value)
-        }
+        compactMapKeysAndValuesFromRawValues(keys: K.self, values: V.self)
     }
 }

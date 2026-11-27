@@ -39,6 +39,26 @@ private enum MockTargetValue: Int {
 @Suite("Dictionary RawRepresentable Transformations Validation Suite")
 struct DictionaryRawRepresentableTests {
 
+    @Test("Named conversions infer the result and discard invalid or missing values")
+    func testNamedRepresentationConversions() {
+        let source: [MockKey: MockValue?] = [.id: .active, .role: nil]
+        let raw = source.mapKeysAndCompactMapValuesToRawValues()
+        #expect(raw == ["id_field": 1])
+
+        let optionalRaw: [String: Int?] = [
+            "id_field": 1, "status_field": 2, "role_field": 0, "unknown": 1, "missing": nil
+        ]
+        let restored = optionalRaw.compactMapKeysAndValuesFromRawValues(
+            keys: MockKey.self,
+            values: MockTargetValue.self
+        )
+        #expect(restored == [.id: .active, .role: .pending])
+
+        let rawKeys = source.mapKeysToRawValues()
+        #expect(rawKeys.keys.contains("role_field"))
+        #expect(source.mapKeysToRawValuesAndUnwrapValues() == ["id_field": .active])
+    }
+
     // MARK: - 1. Key: RawRepresentable Extensions
 
     @Test("Dictionary: Convert from [EnumKey: Value] to [RawKey: Value]")

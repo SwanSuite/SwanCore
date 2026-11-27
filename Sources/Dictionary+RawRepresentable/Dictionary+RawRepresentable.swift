@@ -13,7 +13,7 @@ public extension Dictionary where Key: RawRepresentable {
     @inlinable
     func resolveRepresentation<K: Hashable>() -> [K: Value]
     where Key.RawValue == K {
-        mapKeys { $0.rawValue }
+        mapKeysToRawValues()
     }
 
     /// Maps a dictionary with `RawRepresentable` keys into a dictionary indexed by raw keys, while simultaneously reconstructing values into a targeted `RawRepresentable` type.
@@ -22,12 +22,7 @@ public extension Dictionary where Key: RawRepresentable {
     @inlinable
     func resolveRepresentation<K: Hashable, V>() -> [K: V]
     where Key.RawValue == K, V: RawRepresentable, V.RawValue == Value {
-        compactMapToDictionary { key, value in
-            guard
-                let value = V(rawValue: value)
-            else { return nil }
-            return (key.rawValue, value)
-        }
+        mapKeysToRawValuesAndCompactMapValuesFromRawValues(as: V.self)
     }
 
     // MARK: Optional Value
@@ -38,7 +33,7 @@ public extension Dictionary where Key: RawRepresentable {
     @inlinable
     func resolveRepresentation<K, V>() -> [K: V]
     where Key.RawValue == K, Value == Optional<V> {
-        compactMapKeysAndValues { $0.rawValue }
+        mapKeysToRawValuesAndUnwrapValues()
     }
 
     /// Maps a dictionary with `RawRepresentable` keys and optional `RawRepresentable` values into a non-optional dictionary containing raw keys and raw values.
@@ -47,10 +42,7 @@ public extension Dictionary where Key: RawRepresentable {
     @inlinable
     func resolveRepresentation<K, V, W>() -> [K: V]
     where Key.RawValue == K, Value == Optional<W>, W: RawRepresentable, V == W.RawValue {
-        compactMapToDictionary { key, value in
-            guard let value else { return nil }
-            return (key.rawValue, value.rawValue)
-        }
+        mapKeysAndCompactMapValuesToRawValues()
     }
 
     /// Maps a dictionary with `RawRepresentable` keys and optional raw values into a non-optional dictionary containing raw keys and reconstructed targeted `RawRepresentable` values.
@@ -59,13 +51,7 @@ public extension Dictionary where Key: RawRepresentable {
     @inlinable
     func resolveRepresentation<K, V, W>() -> [K: V]
     where Key.RawValue == K, Value == Optional<W>, V: RawRepresentable, V.RawValue == W {
-        compactMapToDictionary { key, value in
-            guard
-                let value,
-                let value = V(rawValue: value)
-            else { return nil }
-            return (key.rawValue, value)
-        }
+        mapKeysToRawValuesAndCompactMapValuesFromRawValues(as: V.self)
     }
 }
 
@@ -77,7 +63,7 @@ public extension Dictionary where Value: RawRepresentable {
     /// Goes from `[Key: EnumValue]` to `[Key: RawValue]`.
     @inlinable
     func resolveRepresentation<V>() -> [Key: V] where Value.RawValue == V {
-        mapValues { $0.rawValue }
+        mapValuesToRawValues()
     }
 
     /// Replaces raw keys with their reconstructed `RawRepresentable` type, while simultaneously mapping values to their underlying raw representation.
@@ -86,12 +72,7 @@ public extension Dictionary where Value: RawRepresentable {
     @inlinable
     func resolveRepresentation<K, V>() -> [K: V]
     where K: RawRepresentable, K.RawValue == Key, Value.RawValue == V {
-        compactMapToDictionary { key, value in
-            guard
-                let key = K(rawValue: key)
-            else { return nil }
-            return (key, value.rawValue)
-        }
+        compactMapKeysFromRawValuesAndMapValuesToRawValues(as: K.self)
     }
 }
 
@@ -103,9 +84,7 @@ public extension Dictionary where Key: RawRepresentable, Value: RawRepresentable
     /// Goes from `[EnumKey: EnumValue]` to `[RawKey: RawValue]`.
     @inlinable
     func resolveRepresentation<K: Hashable, V>() -> [K: V] where Key.RawValue == K, Value.RawValue == V {
-        mapToDictionary { key, value in
-            return (key.rawValue, value.rawValue)
-        }
+        mapKeysAndValuesToRawValues()
     }
 }
 
@@ -118,7 +97,7 @@ public extension Dictionary {
     @inlinable
     func resolveRepresentation<K: Hashable>() -> [K: Value]
     where K: RawRepresentable, K.RawValue == Key {
-        compactMapKeys { K(rawValue: $0) }
+        compactMapKeysFromRawValues(as: K.self)
     }
 
     /// Reconstructs raw dictionary values into a targeted `RawRepresentable` type, removing pairs that fail initialization.
@@ -127,7 +106,7 @@ public extension Dictionary {
     @inlinable
     func resolveRepresentation<V>() -> [Key: V]
     where V: RawRepresentable, V.RawValue == Value {
-        compactMapValues { V(rawValue: $0) }
+        compactMapValuesFromRawValues(as: V.self)
     }
 
     /// Reconstructs both keys and values from their raw representations into targeted `RawRepresentable` types.
@@ -136,12 +115,6 @@ public extension Dictionary {
     @inlinable
     func resolveRepresentation<K: Hashable, V>() -> [K: V]
     where K: RawRepresentable, K.RawValue == Key, V: RawRepresentable, V.RawValue == Value {
-        compactMapToDictionary { key, value in
-            guard
-                let key = K(rawValue: key),
-                let value = V(rawValue: value)
-            else { return nil }
-            return (key, value)
-        }
+        compactMapKeysAndValuesFromRawValues(keys: K.self, values: V.self)
     }
 }

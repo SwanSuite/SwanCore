@@ -90,6 +90,23 @@ let cleanPayload: [String: String] = rawWithNils.resolveRepresentation()
 // Результат: cleanPayload.count == 1 (узел со значением nil удален)
 ```
 
+## Именованные преобразования
+
+Именованные методы позволяют выбрать преобразование в месте вызова. При восстановлении из `rawValue` передайте метатип, чтобы компилятор вывел тип результата без аннотации. Примеры используют словари из предыдущих разделов.
+
+```swift
+let payload = domainDict.mapKeysAndValuesToRawValues()
+let statuses = rawInput.compactMapValuesFromRawValues(as: UserStatus.self)
+let domain = rawInput.compactMapKeysAndValuesFromRawValues(
+    keys: ResponseKey.self,
+    values: UserStatus.self
+)
+let clean = rawWithNils.mapKeysToRawValuesAndUnwrapValues()
+```
+
+Оба API пропускают запись, если преобразование разворачивает опциональное значение и встречает `nil`, либо если `init(rawValue:)` не смог восстановить ключ или значение. Операции, которые преобразуют только ключи, сохраняют опциональные значения, включая `nil`.
+
+
 ---
 
 ## Анализ производительности и компиляции

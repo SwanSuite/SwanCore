@@ -92,6 +92,23 @@ let cleanPayload: [String: String] = rawWithNils.resolveRepresentation()
 
 ---
 
+## Named conversions
+
+The named methods select the conversion at the call site. When reconstructing a type, pass its metatype to infer the result without a type annotation. The examples reuse the dictionaries above.
+
+```swift
+let payload = domainDict.mapKeysAndValuesToRawValues()
+let statuses = rawInput.compactMapValuesFromRawValues(as: UserStatus.self)
+let domain = rawInput.compactMapKeysAndValuesFromRawValues(
+    keys: ResponseKey.self,
+    values: UserStatus.self
+)
+let clean = rawWithNils.mapKeysToRawValuesAndUnwrapValues()
+```
+
+Both APIs drop an entry if a conversion that unwraps optional values encounters `nil`, or if reconstruction of its key or value with `init(rawValue:)` fails. Operations that only map keys preserve optional values, including `nil`.
+
+
 ## Performance Considerations & Compiler Matrix
 
 The `resolveRepresentation` system should be integrated into architecture layers with an awareness of compilation and runtime impacts:
