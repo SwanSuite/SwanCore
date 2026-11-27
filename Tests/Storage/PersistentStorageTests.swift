@@ -76,6 +76,19 @@ struct PersistentStorageTests {
         #expect(try storage.retrieveObject(forKey: key) as MockProfile? == nil)
     }
 
+    @Test("Storable retrieval uses the model ID to derive its storage key")
+    func testStorableRetrievalByID() throws {
+        let storage: any PersistentStorage = HonestMockStorage()
+        let user = TestUser(id: "user_42", name: "Taylor")
+
+        try storage.store(user)
+
+        let loaded: TestUser? = try storage.retrieveObject(id: user.id)
+        #expect(loaded?.name == user.name)
+        #expect(try storage.retrieveObject(forKey: user.id) as TestUser? == nil)
+        #expect(try storage.retrieveObject(forKey: user.compositeKey) as TestUser? != nil)
+    }
+
     // MARK: - 2. Fluent API Method Chaining Verification
 
     @Test("PersistentStorage: Fluent instance extensions verification on Encodable and Decodable primitives")

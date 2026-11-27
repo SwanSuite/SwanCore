@@ -33,10 +33,10 @@ public protocol PersistentStorage: Sendable {
     func store<T: Encodable>(_ object: T, forKey key: String) throws
 
     /// Retrieves a specialized ``Storable`` entity associated with the specified key.
-    /// - Parameter key: The entity's identification token.
+    /// - Parameter id: The entity identifier used to derive its composite key.
     /// - Returns: An initialized instance of `T`, or `nil` if no data is found.
     /// - Throws: An error if initialization or data parsing fails.
-    func retrieveObject<T: Storable>(forKey key: String) throws -> T?
+    func retrieveObject<T: Storable>(id: String) throws -> T?
 
     /// Stores a specialized ``Storable`` entity using its structural type metadata.
     /// - Parameter object: The domain entity conforming to ``Storable``.
@@ -74,9 +74,9 @@ public extension PersistentStorage {
         try save(data, forKey: key)
     }
 
-    func retrieveObject<T: Storable>(forKey key: String) throws -> T? {
-        guard let data = data(forKey: T.compositeKey(key)) else { return nil }
-        return try T(id: key, data: data)
+    func retrieveObject<T: Storable>(id: String) throws -> T? {
+        guard let data = data(forKey: T.compositeKey(id)) else { return nil }
+        return try T(id: id, data: data)
     }
 
     func store<T: Storable>(_ object: T) throws {
