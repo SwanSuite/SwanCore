@@ -38,7 +38,7 @@ public extension Dictionary where Key: RawRepresentable {
     @inlinable
     func resolveRepresentation<K, V>() -> [K: V]
     where Key.RawValue == K, Value == Optional<V> {
-        compactMapKeys { $0.rawValue }
+        compactMapKeysAndValues { $0.rawValue }
     }
 
     /// Maps a dictionary with `RawRepresentable` keys and optional `RawRepresentable` values into a non-optional dictionary containing raw keys and raw values.

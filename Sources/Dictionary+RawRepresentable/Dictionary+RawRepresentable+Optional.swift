@@ -42,7 +42,7 @@ public extension Dictionary {
     @inlinable
     func resolveRepresentation<K, V>() -> [K: V]
     where K: RawRepresentable, K.RawValue == Key, Value == Optional<V> {
-        compactMapKeys { K(rawValue: $0) }
+        compactMapKeysAndValues { K(rawValue: $0) }
     }
 
     /// Transforms raw keys into a targeted `RawRepresentable` type, and converts optional `RawRepresentable` values into their raw values, eliminating any `nil` occurrences.

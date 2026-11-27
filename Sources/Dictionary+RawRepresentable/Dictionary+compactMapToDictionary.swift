@@ -35,7 +35,7 @@ public extension Dictionary {
     /// - Parameter transform: A closure that takes a key and returns an optional hashable key.
     /// - Returns: A new dictionary with unwrapped values and successfully transformed keys.
     @inlinable
-    func compactMapKeys<K: Hashable, V>(_ transform: (Key) throws -> K?) rethrows -> [K: V]
+    func compactMapKeysAndValues<K: Hashable, V>(_ transform: (Key) throws -> K?) rethrows -> [K: V]
     where Value == Optional<V> {
         try compactMapToDictionary { key, value in
             guard

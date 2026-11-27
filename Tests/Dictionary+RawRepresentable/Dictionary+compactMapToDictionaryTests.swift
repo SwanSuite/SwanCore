@@ -48,7 +48,7 @@ struct DictionaryCompactMapToDictionaryTests {
 
     // MARK: - 3. Compact Map Keys With Optional Values
 
-    @Test("Dictionary: Transform keys and unwrap optional values simultaneously using compactMapKeys overload")
+    @Test("Dictionary: Transform keys and unwrap optional values simultaneously using compactMapKeysAndValues")
     func testCompactMapKeysWithOptionalValues() {
         let source: [String: Int?] = [
             "user_id": 101,
@@ -57,7 +57,7 @@ struct DictionaryCompactMapToDictionaryTests {
             "token_id": 303
         ]
 
-        let transformed: [String: Int] = source.compactMapKeys { key in
+        let transformed: [String: Int] = source.compactMapKeysAndValues { key in
             guard key != "skip_key" else { return nil }
             return key.camelCasedSnake
         }
@@ -102,7 +102,7 @@ struct DictionaryCompactMapToDictionaryTests {
         }
 
         #expect(throws: MockCompactError.self) {
-            try optionalSource.compactMapKeys { _ -> String? in
+            try optionalSource.compactMapKeysAndValues { _ -> String? in
                 throw MockCompactError()
             }
         }
