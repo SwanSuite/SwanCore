@@ -75,17 +75,12 @@ try storage.store(order)
 
 The standard system `UserDefaults` infrastructure natively conforms to the `PersistentStorage` protocol interface. Because the underlying system defaults framework is intrinsically thread-safe, it naturally aligns with the strict isolation requirements under Swift 6 Concurrency.
 
-### Flat Layout Hierarchy Execution
-
-When processing `Storable` domain entities, this backend explicitly overrides the default protocol storage sequence:
-
-* **Namespace Flattening**: The implementation routes data writes through the entity's primitive `object.id` token instead of its fully qualified `compositeKey`. 
-* **Preferences Schema Cleanliness**: This design prevents key-value namespace pollution inside the application's preference `.plist` layout, keeping configuration records clean and highly readable for debugging utilities.
+For `Storable` models, `UserDefaults` uses the default storage methods. Both writing and reading use the model’s composite key.
 
 ```swift
 let defaultsStorage = UserDefaults.standard
 
-// Records the payload using the clean identifier "order_42" instead of a composite path
+// Stores the order under its type-qualified composite key.
 try defaultsStorage.store(order)
 ```
 

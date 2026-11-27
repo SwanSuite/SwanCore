@@ -32,6 +32,9 @@ public protocol Storable: Identifiable, Sendable {
     /// The serialized raw binary data representing the current state of the instance.
     @inlinable
     func serialize() throws -> Data
+
+    /// Returns the storage key used to save and retrieve a record with this identifier.
+    static func compositeKey(_ id: String) -> String
 }
 
 // MARK: - Key Generation Logic

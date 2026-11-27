@@ -31,7 +31,7 @@
 | 🛡 [Locking.md](Documentation/ru/Locking.md) | `Locking`, `RWLocking` | Унифицированный интерфейсный слой для абстрагирования примитивов потокобезопасности и системных блокировок. |
 | 📦 [Cache.md](Documentation/ru/Cache.md) | `Cache<K, V>`, `Costable` | Потокобезопасная объектная обертка над `NSCache` для поддержки Value-типов, перехвата выселения данных и лимита стоимости. |
 | 📝 [Version.md](Documentation/ru/Version.md) | `Version<Stage>`, `VersionFormatter` | Модель версионирования программного обеспечения на базе компиляции синтаческого шаблона в абстрактное дерево (AST). |
-| 💾 [Storage.md](Documentation/ru/Storage.md) | `PersistentStorage`, `FileStorage` | Слой абстракции сохранения данных (Repository Pattern) с бэкендами `UserDefaults` (плоские ключи) и `FileStorage` (атомарная запись). |
+| 💾 [Storage.md](Documentation/ru/Storage.md) | `PersistentStorage`, `FileStorage` | Слой абстракции сохранения данных (Repository Pattern) с бэкендами `UserDefaults` и `FileStorage` (атомарная запись). |
 | ⚙️ [Coding.md](Documentation/ru/Coding.md) | `CustomizableCodingKeyMapping` | Вспомогательные расширения `Codable` для автовывода типов без `T.self`, Fluent API и сквозной трансформации регистров ключей. |
 | 📊 [DictionaryRawRepresentable.md](Documentation/ru/DictionaryRawRepresentable.md) | `resolveRepresentation` | Функциональные трансформации словарей, безалокационные ленивые стримы и типобезопасный мост для перечислений. |
 | 🔍 [DataValidation.md](Documentation/ru/DataValidation.md) | `StringValidator`, `EmailValidator` | Строгая валидация текстовых данных на базе `NSDataDetector` с проверкой полного совпадения границ (`matchesFullBoundary`). |

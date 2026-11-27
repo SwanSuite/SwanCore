@@ -16,16 +16,6 @@ import Foundation
 /// with the `Sendable` requirements under Swift 6's compilation constraints.
 extension UserDefaults: PersistentStorage {
 
-    /// Stores a specialized ``Storable`` entity using its root primitive identifier rather than a composite namespace.
-    ///
-    /// This override allows flat key structures within user preference plists for uncomplicated access.
-    ///
-    /// - Parameter object: The entity instance to persist.
-    /// - Throws: An error if storage synchronization fails.
-    public func store<T: Storable>(_ object: T) throws {
-        try save(object.data, forKey: object.id)
-    }
-
     /// Saves a raw binary data chunk into user defaults under the given string key.
     /// - Parameters:
     ///   - data: The binary payload data sequence.
