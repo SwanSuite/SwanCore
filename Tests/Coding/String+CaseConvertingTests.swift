@@ -19,15 +19,15 @@ struct StringCaseConvertingTests {
     func testEmptyAndMinimalStrings() {
         // Verification of Emptiable.empty state baseline behaviors
         let emptyText = String.empty
-        #expect(emptyText.transcodeFirst { $0.uppercased() } == "")
-        #expect(emptyText.upperFirst() == "")
+        #expect(emptyText.mapFirst { $0.uppercased() } == "")
+        #expect(emptyText.uppercasingFirst() == "")
         #expect(emptyText.pascalCasedSnake == "")
         #expect(emptyText.camelCasedSnake == "")
         #expect(emptyText.camelCaseTo_SCREAMING_SNAKE == "")
 
         // Single character operational boundaries
-        #expect("a".upperFirst() == "A")
-        #expect("A".transcodeFirst { $0.lowercased() } == "a")
+        #expect("a".uppercasingFirst() == "A")
+        #expect("A".mapFirst { $0.lowercased() } == "a")
     }
 
     // MARK: - 2. Snake Case to Pascal / Camel Conversions

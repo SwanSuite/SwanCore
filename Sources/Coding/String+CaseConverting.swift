@@ -16,25 +16,25 @@ public extension String {
 
     /// Transforms the very first character of the string using a custom closure block.
     ///
-    /// - Parameter transcode: A closure that processes the initial `Character` and returns its string representation.
+    /// - Parameter transform: A closure that processes the initial `Character` and returns its string representation.
     /// - Returns: A brand new modified string sequence, or an empty string if the receiver is empty.
     @inlinable
-    func transcodeFirst(_ transcode: (Character) -> String) -> String {
+    func mapFirst(_ transform: (Character) -> String) -> String {
         guard let f = first else { return "" }
-        return transcode(f) + dropFirst()
+        return transform(f) + dropFirst()
     }
 
     /// Capitalizes the very first character of the string while preserving the casing of all subsequent characters.
     ///
     /// ```swift
     /// let text = "swanKit"
-    /// print(text.upperFirst()) // Outputs: "SwanKit"
+    /// print(text.uppercasingFirst()) // Outputs: "SwanKit"
     /// ```
     ///
     /// - Returns: The string with an capitalized leading character.
     @inlinable
-    func upperFirst() -> String {
-        transcodeFirst { $0.uppercased() }
+    func uppercasingFirst() -> String {
+        mapFirst { $0.uppercased() }
     }
 
     /// Splits a snake_case string into an array of individual components separated by underscores.
@@ -62,7 +62,7 @@ public extension String {
     /// ```
     @inlinable
     var camelCasedSnake: String {
-        pascalCasedSnake.transcodeFirst { $0.lowercased() }
+        pascalCasedSnake.mapFirst { $0.lowercased() }
     }
 
     /// Partially normalizes a `camelCase` string into an intermediate underscored layout.

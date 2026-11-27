@@ -76,7 +76,7 @@ let payload: Data = try serverConfig.encode(encoder: encoder)
 ## String Case Converting Utilities
 
 The extension on `String` performs atomic, low-level case transformations independently of expensive system layout locales:
-* `upperFirst()` — Capitalizes the initial character of a string while maintaining the casing of the remaining stream.
+* `uppercasingFirst()` — Capitalizes the initial character of a string while maintaining the casing of the remaining stream.
 * `pascalCasedSnake` — Decomposes a `snake_case` layout to assemble a valid `PascalCase` string representation.
 * `camelCasedSnake` — Transforms a `snake_case` string into a standard `camelCase` format.
 * `camelCaseTo_SCREAMING_SNAKE` — Parses `camelCase` attributes via regular expression boundaries, inserting underscores before uppercase or numeric transitions, and mapping the entire sequence to its uppercase equivalent.
