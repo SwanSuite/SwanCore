@@ -34,7 +34,7 @@
 | 💾 [Storage.md](Documentation/ru/Storage.md) | `PersistentStorage`, `FileStorage` | Слой абстракции сохранения данных (Repository Pattern) с бэкендами `UserDefaults` и `FileStorage` (атомарная запись). |
 | ⚙️ [Coding.md](Documentation/ru/Coding.md) | `CustomizableCodingKeyMapping` | Вспомогательные расширения `Codable` для автовывода типов без `T.self`, Fluent API и сквозной трансформации регистров ключей. |
 | 📊 [DictionaryRawRepresentable.md](Documentation/ru/DictionaryRawRepresentable.md) | `resolveRepresentation` | Функциональные трансформации словарей, безалокационные ленивые стримы и типобезопасный мост для перечислений. |
-| 🔍 [DataValidation.md](Documentation/ru/DataValidation.md) | `StringValidator`, `EmailValidator` | Строгая валидация текстовых данных на базе `NSDataDetector` с проверкой полного совпадения границ (`matchesFullBoundary`). |
+| 🔍 [DataValidation.md](Documentation/ru/DataValidation.md) | `StringValidator`, `EmailValidator` | Строгая валидация текстовых данных на базе `NSDataDetector` с проверкой полного совпадения границ (`matchesEntireString`). |
 | 🕸 [WeakDictionary.md](Documentation/ru/WeakDictionary.md) | `WeakDictionary<K, V>` | Потокобезопасная коллекция со слабыми ссылками (`weak`) на элементы и ленивой очисткой удаленных ARC-подсистемой узлов. |
 | 🌐 [Localization.md](Documentation/ru/Localization.md) | `Bundle.UIKit`, `localized()` | Инвертированный синтаксис локализации строк, интеграция с нативными переводами `UIKit` и инструмент экспорта таблиц. |
 | 📑 [BundleMetadata.md](Documentation/ru/BundleMetadata.md) | `Bundle.appVersion`, `Info.plist` | Вычисляемые инлайновые свойства-хелперы для атомарного извлечения параметров конфигурационного манифеста приложения. |

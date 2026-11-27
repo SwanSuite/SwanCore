@@ -21,9 +21,9 @@ struct DataDetectorTests {
         let linkDetector = try DataDetector(types: .link)
 
         // Assert true for exact full-boundary structural strings
-        #expect(linkDetector.matchesFullBoundary(in: "https://google.com") == true)
+        #expect(linkDetector.matchesEntireString("https://google.com") == true)
 
         // Partial matches must explicitly fail boundary check validation rules
-        #expect(linkDetector.matchesFullBoundary(in: "https://google.com stray_text") == false)
+        #expect(linkDetector.matchesEntireString("https://google.com stray_text") == false)
     }
 }

@@ -49,7 +49,7 @@ public struct EmailValidator: StringValidator {
     }
 
     public func validate(_ text: String) -> Bool {
-        detector.matchesFullBoundary(in: text) { $0.url?.scheme == "mailto" }
+        detector.matchesEntireString(text) { $0.url?.scheme == "mailto" }
     }
 }
 
@@ -69,7 +69,7 @@ public struct PhoneNumberValidator: StringValidator {
     }
 
     public func validate(_ text: String) -> Bool {
-        detector.matchesFullBoundary(in: text)
+        detector.matchesEntireString(text)
     }
 }
 
@@ -95,6 +95,6 @@ public struct LinkValidator: StringValidator {
         if let scheme {
             predicate = { $0.url?.scheme?.lowercased() == scheme.lowercased() }
         }
-        return detector.matchesFullBoundary(in: text, predicate: predicate)
+        return detector.matchesEntireString(text, predicate: predicate)
     }
 }

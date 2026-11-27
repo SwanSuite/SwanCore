@@ -25,8 +25,8 @@ public struct DataDetector: Sendable {
     ///   - text: The raw text sequence undergoing verification.
     ///   - predicate: An optional custom evaluation closure to execute deep verification on the match properties.
     /// - Returns: `true` if a full-boundary match is found and passes the predicate; otherwise, `false`.
-    public func matchesFullBoundary(
-        in text: String,
+    public func matchesEntireString(
+        _ text: String,
         predicate: ((NSTextCheckingResult) -> Bool)? = nil
     ) -> Bool {
         let range = NSRange(location: 0, length: text.utf16.count)

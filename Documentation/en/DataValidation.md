@@ -3,7 +3,7 @@
 The `SwanCore` module provides high-performance tools for strict text data validation (emails, phone numbers, and URLs) built upon the system `NSDataDetector` engine and adapted for the Swift 6 Strict Concurrency model.
 
 ## ✨ Key Features
-* **Full-Boundary Matching**: Unlike the standard `NSDataDetector`, which searches for substrings within text (potentially validating strings containing arbitrary trailing characters), the `matchesFullBoundary` method requires the detected range to exactly match the total length of the string (`result.range == range`).
+* **Full-Boundary Matching**: Unlike the standard `NSDataDetector`, which searches for substrings within text (potentially validating strings containing arbitrary trailing characters), the `matchesEntireString` method requires the detected range to exactly match the total length of the string (`result.range == range`).
 * **Unified Strategy Contract**: The `StringValidator` protocol establishes a uniform interface for all validators, providing automatic synthesis of `Hashable` and `Equatable` conformance based on a unique string identifier (`id`).
 * **Performance and Safety**: The components execute faster than standard regular expressions, correctly parse complex international Unicode domains, and natively conform to `Sendable` for safe utilization in asynchronous contexts.
 
