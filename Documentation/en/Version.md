@@ -42,7 +42,7 @@ The pipe operator `|` within a boundary level splits the domain space into mutua
 | Preset | Pattern Structure | Sample Realization Output |
 | :--- | :--- | :--- |
 | `.short` | `%MJ[.%MN][.%P]` | `"1.2.3"` or `"1"` *(trailing zero components are pruned)* |
-| `.medium` | `%MJ.%MN[.%P][[-%SI[.%SV]]\|[ b%B]]` | `"1.2.3-rc1"`, `"1.0 b12"`, or `"2.0"` *(strict alternative selection)* |
+| `.medium` | `%MJ.%MN[.%P][-%SI[.%SV]][ b%B]` | `"1.2.3-rc.1"`, `"1.0 b12"`, `"2.0.1-beta.3 b412"` |
 | `.long` | `version %MJ.%MN.%P[-%SI[.%SV]][ build %B]` | `"version 1.2.3-rc1 build 45"` |
 | `.semVer` | `%MJ.%MN.%P[-%SI[.%SV]][+b%B]` | `"1.2.3-rc1+b45"` *(strict standard SemVer 2.0.0 compliance)* |
 | `.appleBundle`| `%MJ.%MN.%P` | `"1.2.3"` *(standard unified App Store / TestFlight blueprint)* |
@@ -62,7 +62,7 @@ let stage = CanonicalVersionStage(identifier: .beta, version: 3, build: 412)
 let appVersion = CanonicalVersion(major: 2, minor: 0, patch: 1, stage: stage)
 
 print(appVersion.formatted(.semVer)) // Outputs: "2.0.1-beta.3+b412"
-print(appVersion.formatted(.medium)) // Outputs: "2.0.1-beta.3" (build omitted by select conflict)
+print(appVersion.formatted(.medium)) // "2.0.1-beta.3 b412"
 ```
 
 ### 2. Powerful Bi-Directional Mirror Parsing

@@ -82,6 +82,16 @@ struct VersionFormatterParseTests {
 
     // MARK: - Core Lossless Model Initialization via TokensComposable
 
+    @Test("Default formatting preserves both the prerelease and build")
+    func testPrereleaseAndBuildRoundTrip() throws {
+        let stage = CanonicalVersionStage(identifier: .beta, version: 2, build: 42)
+        let version = CanonicalVersion(major: 1, minor: 2, patch: 3, stage: stage)
+
+        #expect(version.description == "1.2.3-beta.2 b42")
+        let restored = try #require(CanonicalVersion(version.description))
+        #expect(restored == version)
+    }
+
     @Test("Model: Full serialization loop using default framework medium presets")
     func testLosslessStringInitializationLoop() throws {
         // Complete structural initialization loop verification

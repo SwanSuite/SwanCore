@@ -42,7 +42,7 @@
 | Пресет | Структура шаблона | Пример вывода |
 | :--- | :--- | :--- |
 | `.short` | `%MJ[.%MN][.%P]` | `"1.2.3"` или `"1"` *(конечные нулевые компоненты опускаются)* |
-| `.medium` | `%MJ.%MN[.%P][[-%SI[.%SV]]\|[ b%B]]` | `"1.2.3-rc1"`, `"1.0 b12"` или `"2.0"` *(строгий альтернативный выбор)* |
+| `.medium` | `%MJ.%MN[.%P][-%SI[.%SV]][ b%B]` | `"1.2.3-rc.1"`, `"1.0 b12"`, `"2.0.1-beta.3 b412"` |
 | `.long` | `version %MJ.%MN.%P[-%SI[.%SV]][ build %B]` | `"version 1.2.3-rc1 build 45"` |
 | `.semVer` | `%MJ.%MN.%P[-%SI[.%SV]][+b%B]` | `"1.2.3-rc1+b45"` *(соответствие спецификации SemVer 2.0.0)* |
 | `.appleBundle`| `%MJ.%MN.%P` | `"1.2.3"` *(унифицированный макет идентификации App Store / TestFlight)* |
@@ -62,7 +62,7 @@ let stage = CanonicalVersionStage(identifier: .beta, version: 3, build: 412)
 let appVersion = CanonicalVersion(major: 2, minor: 0, patch: 1, stage: stage)
 
 print(appVersion.formatted(.semVer)) // Выведет: "2.0.1-beta.3+b412"
-print(appVersion.formatted(.medium)) // Выведет: "2.0.1-beta.3" (сборка исключена One-Hot селектором)
+print(appVersion.formatted(.medium)) // "2.0.1-beta.3 b412"
 ```
 
 ### 2. Двунаправленный парсинг строк

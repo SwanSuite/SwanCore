@@ -15,8 +15,8 @@ extension VersionFormatter {
     /// A minimalistic layout focusing strictly on dominant primary release increments.
     public static let short = try! VersionFormatter(format: "%MJ[.%MN][.%P]")
 
-    /// A highly advanced, compact framework layout evaluating mutual exclusivity via selection branches.
-    public static let medium = try! VersionFormatter(format: "%MJ.%MN[.%P][[-%SI[.%SV]]|[ b%B]]")
+    /// A compact format with optional patch, stage, and build metadata.
+    public static let medium = try! VersionFormatter(format: "%MJ.%MN[.%P][-%SI[.%SV]][ b%B]")
 
     /// A formal engineering deployment description structure incorporating explicit textual spacing tokens.
     public static let long = try! VersionFormatter(format: "version %MJ.%MN.%P[-%SI[.%SV]][ build %B]")
