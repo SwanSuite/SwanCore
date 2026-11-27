@@ -11,7 +11,7 @@ Combined with performance-optimized `@inlinable` inline operators, it completely
 * **`Emptiable` Protocol**: Enforces the native `isEmpty` capability.
 * **`Blankable` Protocol**: Inherits from `Emptiable`. Enforces the `static var empty` baseline generation.
 * **`isNotEmpty`**: A unified Boolean property acting as a readable alternative to explicit negation (`!isEmpty`).
-* **`~?` (Empty-Coalescing Operator)**: Evaluates the left `Emptiable` operand. Returns it directly if it contains content (`isNotEmpty`), otherwise branches onto the right fallback operand. Inherits `NilCoalescingPrecedence` for cascading chains.
+* **`~?` (Empty-Coalescing Operator)**: Evaluates the left `Emptiable` operand. Returns it directly if it contains content (`isNotEmpty`) and evaluates the right fallback operand only when the left operand is empty. Inherits `NilCoalescingPrecedence` for cascading chains.
 * **`orEmpty`**: Unwraps an optional type, returning its underlying content if present, or the conformant static default `Blankable.empty` identity if `nil`.
 * **`~!` (Safe Postfix Unwrap Operator)**: A non-crashing, elegant alternative to the native forced unwrap operator (`!`). Shorthand syntax mapping directly onto `.orEmpty`.
 

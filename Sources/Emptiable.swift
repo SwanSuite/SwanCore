@@ -36,10 +36,10 @@ public extension Emptiable {
     /// A dynamic fallback operator for empty types.
     ///
     /// Evaluates the left operand, returning it directly if it contains content (`isNotEmpty`),
-    /// otherwise routes execution flow onto the right fallback operand.
+    /// otherwise evaluates and returns the right fallback operand.
     @inlinable
-    static func ~? (left: Self, right: Self) -> Self {
-        left.isEmpty ? right : left
+    static func ~? (left: Self, right: @autoclosure () throws -> Self) rethrows -> Self {
+        left.isEmpty ? try right() : left
     }
 }
 

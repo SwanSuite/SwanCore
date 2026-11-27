@@ -45,6 +45,23 @@ struct EmptiableTests {
         #expect(resolved == "Success")
     }
 
+    @Test("Empty coalescing evaluates the fallback only when needed")
+    func testEmptyCoalescingFallbackIsLazy() {
+        var calls = 0
+        func fallback() -> String {
+            calls += 1
+            return "Fallback"
+        }
+
+        let present = "Present" ~? fallback()
+        #expect(present == "Present")
+        #expect(calls == 0)
+
+        let missing = "" ~? fallback()
+        #expect(missing == "Fallback")
+        #expect(calls == 1)
+    }
+
     @Test("Test Numeric and FloatingPoint automation rules")
     func testNumericAndFloatingPointEmptiness() {
         // Проверка целых чисел (BinaryInteger)
