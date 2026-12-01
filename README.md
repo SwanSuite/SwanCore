@@ -8,43 +8,31 @@
 
 [![Language](https://img.shields.io/badge/Language-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-52B1F4.svg)](README.ru.md)
 
-A low-overhead, zero-dependency package providing lightweight data structures, types, and foundational extensions for Swift. The entire architecture is optimized for high throughput, minimal heap allocation, and absolute compile-time thread safety under the Swift 6 Strict Concurrency model.
+SwanCore is a Swift package for data transformation, storage, synchronization, and app utilities.
 
-The utilities are engineered to handle repetitive infrastructural routines while completely avoiding the overhead of runtime dynamic dispatch mechanisms.
+## Requirements
 
----
+Swift 6.0 or later. iOS 16, macOS 13, tvOS 16, and watchOS 9 or later. No external dependencies.
 
-## 💻 Requirements & Environment
-* **Language constraints**: Swift 6.0+ (Strict Concurrency Ready)
-* **Minimum Platform Alignment**: iOS 16.0+ / macOS 13.0+ / tvOS 16.0+ / watchOS 9.0+
-* **Dependency Orchestration**: Swift Package Manager (SPM)
-* **External Dependencies**: None (Zero-Dependency Profile)
+## Features
 
----
+| Feature | API | Description |
+| --- | --- | --- |
+| [Empty values](Documentation/en/Emptiable.md) | `Emptiable`, `Blankable`, `~?`, `~!` | Empty values and fallbacks. |
+| [Dictionary transformations](Documentation/en/DictionaryRawRepresentable.md) | `resolveRepresentation()` | Key and value transformations and raw-value conversion. |
+| [Storage](Documentation/en/Storage.md) | `PersistentStorage`, `Storable` | File and UserDefaults storage. |
+| [Coding](Documentation/en/Coding.md) | `Codable`, `CustomizableCodingKeyMapping` | JSON helpers and key conversion. |
+| [Locks](Documentation/en/Locking.md) | `Locking`, `RWLocking` | Exclusive and read-write locks. |
+| [Cache](Documentation/en/Cache.md) | `Cache`, `Costable` | Typed NSCache wrapper with eviction callbacks. |
+| [Weak collections](Documentation/en/WeakDictionary.md) | `WeakDictionary`, `MapTable` | Collections with weak object references. |
+| [Validation](Documentation/en/DataValidation.md) | `StringValidator`, `DataDetector` | Whole-string validation for emails, phone numbers and URLs. |
+| [Localization](Documentation/en/Localization.md) | `String.localized`, `Bundle.UIKit` | Localized string lookup. |
+| [Bundle metadata](Documentation/en/BundleMetadata.md) | `Bundle.appVersion`, `Bundle.appBuild` | Access to bundle metadata. |
+| [Versions](Documentation/en/Version.md) | `CanonicalVersion`, `VersionFormatter` | Version comparison, formatting and parsing. |
 
-## 🗺 Module Architectural Blueprint & Navigation
+## Installation
 
-Complete structural documentation and specifications for every individual utility are isolated within dedicated `.md` files inside the `Documentation/en/` directory. Use the index table below to navigate to the core documentation layout branches:
-
-| Utility / Documentation File | Associated Tokens / Structural Types | Functional Responsibility & Technical Scope |
-| :--- | :--- | :--- |
-| 🛡 [Locking.md](Documentation/en/Locking.md) | `Locking`, `RWLocking` | Unified synchronization interface abstraction layer for native platform locking primitives. |
-| 📦 [Cache.md](Documentation/en/Cache.md) | `Cache<K, V>`, `Costable` | Thread-safe object wrapper augmenting `NSCache` to support Swift value types, eviction interception callbacks, and cost limits. |
-| 📝 [Version.md](Documentation/en/Version.md) | `Version<Stage>`, `VersionFormatter` | Modular software version parsing and serialization engine utilizing Abstract Syntax Tree (AST) pattern compilation and One-Hot selection rules. |
-| 💾 [Storage.md](Documentation/en/Storage.md) | `PersistentStorage`, `FileStorage` | Persistence abstraction layer (Repository Pattern) managing structured file-system atomic operations and clean preference mappings. |
-| ⚙️ [Coding.md](Documentation/en/Coding.md) | `CustomizableCodingKeyMapping` | Metatype-driven `Codable` extensions enabling call-site type inference without `T.self`, Fluent API configurations, and case conversions. |
-| 📊 [DictionaryRawRepresentable.md](Documentation/en/DictionaryRawRepresentable.md) | `resolveRepresentation` | Functional hash-table transformations, allocation-free lazy sequences, and bidirectional primitive-to-enumeration domain mapping. |
-| 🔍 [DataValidation.md](Documentation/en/DataValidation.md) | `StringValidator`, `EmailValidator` | Strict text validation architecture wrapping `NSDataDetector` and enforcing complete pattern matching bounds via `matchesEntireString`. |
-| 🕸 [WeakDictionary.md](Documentation/en/WeakDictionary.md) | `WeakDictionary<K, V>` | Concurrent table infrastructure storing elements via weak relationships (`weak`) paired with automated lazy ARC node purging. |
-| 🌐 [Localization.md](Documentation/en/Localization.md) | `Bundle.UIKit`, `localized()` | Inverted string localization patterns, native `UIKit` platform translation recycling, and synchronous dictionary export diagnostics. |
-| 📑 [BundleMetadata.md](Documentation/en/BundleMetadata.md) | `Bundle.appVersion`, `Info.plist` | Performance-optimized inlinable short-hands for reading application target attributes directly from internal bundle manifests. |
-| 💠 [Emptiable.md](Documentation/en/Emptiable.md) | `Emptiable`, `Blankable`, `~?`, `~!` | Core protocols establishing baseline emptiness characteristics and inline operators eliminating runtime if/else optional unwrapping. |
-
----
-
-## 🛠 Installation
-
-Integrate the framework into your codebase by appending SwanCore straight into your active `Package.swift` dependency matrix:
+Add the package dependency.
 
 ```swift
 dependencies: [
@@ -52,7 +40,7 @@ dependencies: [
 ]
 ```
 
-Then map the library module into your target execution layer configuration block:
+Add SwanCore to your target.
 
 ```swift
 targets: [
