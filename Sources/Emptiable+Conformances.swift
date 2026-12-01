@@ -55,14 +55,14 @@ extension UInt: Blankable {}
 extension UInt32: Blankable {}
 extension UInt64: Blankable {}
 
-@available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 10.0, *)
+@available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, *)
 extension UInt128: Blankable {}
 
 extension Int: Blankable {}
 extension Int32: Blankable {}
 extension Int64: Blankable {}
 
-@available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 10.0, *)
+@available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, *)
 extension Int128: Blankable {}
 
 // MARK: - FloatingPoint Universal Automation

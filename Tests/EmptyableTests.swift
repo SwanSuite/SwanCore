@@ -84,7 +84,7 @@ struct EmptiableTests {
 
     @Test("Test 128-bit Integer registrations if available")
     func testLargeIntegersEmptiness() {
-        if #available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 10.0, *) {
+        if #available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, *) {
             let zeroInt128 = Int128.zero
             let validInt128 = Int128(1000)
             #expect(zeroInt128.isEmpty == true)
