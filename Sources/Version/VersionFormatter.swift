@@ -23,7 +23,7 @@ public struct VersionFormatter: Sendable {
     /// Instantiates a structural formatting engine by compiling a tokenized design template.
     ///
     /// - Parameter format: A structured layout pattern string (e.g., `"v%MJ.%MN[.%P]"`).
-    /// - Throws: A ``ValidationError`` if the pattern breaks layout rules or contains unbalanced brackets.
+    /// - Throws: An error if the pattern contains an invalid token or unbalanced brackets.
     public init(format: String) throws {
         self.format = format
         self.astNodes = try AST(format).nodes
