@@ -6,17 +6,16 @@
 //  Copyright © 2026 Anobisoft. Licensed under the MIT License.
 //
 
-import Foundation
-import os
-
-/// A thread-safe, memory-efficient dictionary that stores its values using weak references.
+/// A dictionary that stores its values using weak references.
 ///
 /// Automatically purges dead key-value pairs during subscript lookups when the underlying
 /// objects are released by the system.
-public struct WeakDictionary<Key: Hashable & Sendable, Value: AnyObject>: @unchecked Sendable {
+///
+/// Concurrent access to the same dictionary variable requires external
+/// synchronization, including subscript lookups.
+public struct WeakDictionary<Key: Hashable & Sendable, Value: AnyObject> {
 
-    private var dict: [Key: WeakReference<Value>] = [:]
-    private let lock = OSAllocatedUnfairLock()
+    private var storage: [Key: WeakReference<Value>] = [:]
 
     public init() {}
 
@@ -27,26 +26,20 @@ public struct WeakDictionary<Key: Hashable & Sendable, Value: AnyObject>: @unche
     /// - Returns: The weakly cached element object of type `Value`, or `nil` if missing or deallocated.
     public subscript(key: Key) -> Value? {
         mutating get {
-            lock.lock()
-            defer { lock.unlock() }
-
-            guard let wrapper = dict[key] else { return nil }
+            guard let wrapper = storage[key] else { return nil }
 
             if wrapper.wrapped == nil {
-                dict.removeValue(forKey: key)
+                storage.removeValue(forKey: key)
                 return nil
             }
 
             return wrapper.wrapped
         }
         set {
-            lock.lock()
-            defer { lock.unlock() }
-
             if let newValue = newValue {
-                dict[key] = WeakReference(newValue)
+                storage[key] = WeakReference(newValue)
             } else {
-                dict.removeValue(forKey: key)
+                storage.removeValue(forKey: key)
             }
         }
     }
@@ -54,8 +47,9 @@ public struct WeakDictionary<Key: Hashable & Sendable, Value: AnyObject>: @unche
     /// Explicitly removes the specified key and its associated weak value from the dictionary.
     /// - Parameter key: The unique key element sequence to remove.
     public mutating func removeValue(forKey key: Key) {
-        lock.lock()
-        defer { lock.unlock() }
-        dict.removeValue(forKey: key)
+        storage.removeValue(forKey: key)
     }
 }
+
+// Copies share weak reference wrappers, which are only assigned at initialization.
+extension WeakDictionary: @unchecked Sendable where Value: Sendable {}
