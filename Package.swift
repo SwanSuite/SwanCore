@@ -12,10 +12,7 @@ let package = Package(
         .watchOS(.v9)
     ],
     products: [
-        .library(
-            name: "SwanCore",
-            targets: ["SwanCore"]
-        )
+        .library(name: "SwanCore", targets: ["SwanCore"])
     ],
     dependencies: [],
     targets: [
