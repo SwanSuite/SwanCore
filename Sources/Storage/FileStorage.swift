@@ -78,7 +78,7 @@ public struct FileStorage: PersistentStorage, @unchecked Sendable {
     /// - Parameter key: The unique storage filename key string.
     /// - Returns: The extracted `Data` buffer representation payload, or `nil` if the file doesn't exist on disk.
     public func data(forKey key: String) -> Data? {
-        let filePath = fileURL(key).path(percentEncoded: false)
+        let filePath = fileURL(key).path
         return fileManager.contents(atPath: filePath)
     }
 

@@ -13,7 +13,7 @@ SwanCore is a Swift package for data transformation, storage, synchronization, a
 
 ## Requirements
 
-Swift 6.0 or later. iOS 16, macOS 13, tvOS 16, and watchOS 9 or later. No external dependencies.
+Swift 6.0 or later. iOS 13, macOS 10.15, tvOS 13, and watchOS 6 or later. No external dependencies.
 
 ## Features
 

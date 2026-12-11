@@ -85,6 +85,7 @@ extension RWLocking {
 // MARK: - Conformances
 
 // High-performance Exclusive Fallback for Apple's native lock under RWLocking requirements.
+@available(iOS 16, macOS 13, tvOS 16, watchOS 9, *)
 extension OSAllocatedUnfairLock: RWLocking where State == Void {
 
     /// Maps shared read access directly to the native exclusive lock path.
